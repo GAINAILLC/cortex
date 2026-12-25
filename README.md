@@ -29,8 +29,8 @@ Use your brain link from step 4 everywhere below.
 
 | App | How |
 |---|---|
-| **ChatGPT** | Settings → Apps & Connectors → Advanced → turn on Developer mode → Create. Name `Brain`, URL = your brain link, Authentication = **No authentication**. |
-| **Claude (web / desktop)** | Settings → Connectors → Add custom connector. Name `Brain`, URL = your brain link. Leave OAuth fields empty. |
+| **ChatGPT** (paid plan; Free can't add custom servers) | Plugins → Add → **Add custom MCP server**. Name `Brain`, URL = your brain link, Authentication = **No authentication**. Then turn Brain on in a new chat. |
+| **Claude (web / desktop)** | Settings → Plugins → Connectors → **Add custom connector**. Name `Brain`, URL = your brain link. Leave OAuth fields empty. Then turn Brain on in a new chat. |
 | **Claude Code** | `claude mcp add --transport http brain https://cortex.YOURNAME.workers.dev/mcp/YOUR-SECRET` |
 | **Codex** | In `~/.codex/config.toml`:<br>`[mcp_servers.brain]`<br>`url = "https://cortex.YOURNAME.workers.dev/mcp/YOUR-SECRET"` |
 | **Cursor** | In `~/.cursor/mcp.json`:<br>`{ "mcpServers": { "brain": { "url": "https://cortex.YOURNAME.workers.dev/mcp/YOUR-SECRET" } } }` |
