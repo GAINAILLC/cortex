@@ -187,4 +187,22 @@ describe("setup", () => {
     const res = await worker.fetch(new Request("https://x.dev/mcp/short", { method: "POST", body: "{}" }), weak);
     expect(res.status).toBe(503);
   });
+  it.each([
+    "replace-with-a-long-random-value-at-least-32-characters",
+    "CHANGE-ME-CHANGE-ME-CHANGE-ME-CHANGE-ME",
+    "changeme0000000000000000000000000000000",
+    "your-secret-here-your-secret-here-0000",
+    "example-example-example-example-example",
+    "a".repeat(40),
+  ])("a placeholder or repeated BRAIN_SECRET (%s) is refused", async (placeholder) => {
+    const weak = { DB: env.DB, BRAIN_SECRET: placeholder } as Parameters<typeof worker.fetch>[1];
+    const res = await worker.fetch(new Request(`https://x.dev/mcp/${placeholder}`, { method: "POST", body: "{}" }), weak);
+    expect(res.status).toBe(503);
+    const health = await worker.fetch(new Request("https://x.dev/health"), weak);
+    expect(await health.text()).toContain("not set yet");
+  });
+  it("the example env file ships with an empty BRAIN_SECRET", async () => {
+    const example = (await import("../.dev.vars.example?raw")).default as string;
+    expect(example).toMatch(/^BRAIN_SECRET=$/m);
+  });
 });

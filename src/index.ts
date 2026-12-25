@@ -25,7 +25,7 @@ const unauthorized = (): Response =>
 const health = (env: Env): Response =>
   secretConfigured(env.BRAIN_SECRET)
     ? text("ok")
-    : text("ok\n(Cortex is running, but BRAIN_SECRET is not set yet or is shorter than 32 characters. Add it in Settings > Variables and Secrets.)");
+    : text("ok\n(Cortex is running, but BRAIN_SECRET is not set yet, is shorter than 32 characters, or is still a sample value. Set your own long random lock in Settings > Variables and Secrets.)");
 
 const ROOT_TEXT =
   "Cortex brain is running.\n" +
@@ -48,7 +48,7 @@ const route = async (req: Request, env: Env): Promise<Response> => {
   const presented = presentedSecret(req, pathname);
   if (presented === "not-mcp") return notFound();
   if (!secretConfigured(env.BRAIN_SECRET)) {
-    return json({ error: "Cortex is not set up yet: add the BRAIN_SECRET secret (32+ characters) in the Worker's Settings > Variables and Secrets." }, 503);
+    return json({ error: "Cortex is not set up yet: set your own BRAIN_SECRET (32+ random characters, not the sample value) in the Worker's Settings > Variables and Secrets." }, 503);
   }
   const isBearerRoute = pathname === "/mcp" || pathname === "/mcp/";
   if (!(await secretMatches(presented, env.BRAIN_SECRET))) return isBearerRoute ? unauthorized() : notFound();

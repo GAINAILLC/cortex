@@ -12,7 +12,7 @@ It runs on **your own free Cloudflare account**. Your notes stay in your account
 
 1. **Make a free Cloudflare account** at <https://dash.cloudflare.com/sign-up> (skip this if you already have one).
 2. **Click the Deploy to Cloudflare button** above. Cloudflare copies Cortex into your GitHub account, creates the free database (`cortex-brain`) and puts your brain online. Keep the Worker name `cortex`.
-   If the setup page asks for **BRAIN_SECRET**, paste your lock there (see step 3) and skip step 3.
+   If the setup page asks for **BRAIN_SECRET**, paste your own lock there (see step 3) and skip step 3. Never leave it empty or keep a sample value: Cortex won't open until it has a real lock.
 3. **Set your lock.** In the Cloudflare dashboard open **Workers & Pages → cortex → Settings → Variables and Secrets → Add**. Choose type **Secret**, name it `BRAIN_SECRET`, and paste a long random value (at least 32 characters, e.g. from a password generator or `openssl rand -hex 32`). Click **Deploy**.
    Anyone with this value can read and write your brain. Treat it like a password.
 4. **Your brain link** is:
@@ -21,7 +21,7 @@ It runs on **your own free Cloudflare account**. Your notes stay in your account
    ```
    `YOURNAME` is your workers.dev subdomain (shown on the Worker's page). `YOUR-SECRET` is your BRAIN_SECRET.
 5. **Check it works**: open `https://cortex.YOURNAME.workers.dev/health`. It should say `ok`.
-   If it says Cortex is running but BRAIN_SECRET is not set, redo step 3.
+   If it says Cortex is running but BRAIN_SECRET is not set, your lock is missing, too short or still a sample value: redo step 3.
 
 ## Connect your AIs
 

@@ -17,8 +17,14 @@ const constantTimeEqual = (a: Uint8Array, b: Uint8Array): boolean => {
   return diff === 0;
 };
 
+// Sample or placeholder values someone might leave in place. A brain locked with one of these is open
+// to anyone who has read the template, so it counts as "no lock set".
+const PLACEHOLDER = /replace|change-?me|your-?secret|example|placeholder/i;
+
+const looksLikePlaceholder = (s: string): boolean => PLACEHOLDER.test(s) || new Set(s).size < 8;
+
 export const secretConfigured = (expected: string | undefined): expected is string =>
-  typeof expected === "string" && expected.length >= MIN_SECRET_LENGTH;
+  typeof expected === "string" && expected.length >= MIN_SECRET_LENGTH && !looksLikePlaceholder(expected);
 
 /** True only if the server has a usable secret and `presented` equals it. */
 export const secretMatches = async (presented: string | null, expected: string | undefined): Promise<boolean> => {
